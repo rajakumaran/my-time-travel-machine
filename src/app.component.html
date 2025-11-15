@@ -1,0 +1,77 @@
+<main class="min-h-screen w-full bg-slate-900 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(51,65,85,0.3),rgba(255,255,255,0))] text-gray-200 flex flex-col items-center justify-center p-4 sm:p-8 selection:bg-sky-500 selection:text-slate-900">
+  
+  <div class="w-full max-w-4xl mx-auto text-center">
+
+    @if (!isLoading() && !videoUrl()) {
+      <div class="flex flex-col items-center space-y-6 animate-fade-in">
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider text-sky-200">
+          15th Century Chronicle
+        </h1>
+        <h2 class="text-2xl sm:text-4xl text-gray-100 font-light" style="font-family: 'Marcellus', serif;">The Anvil of Time</h2>
+        
+        <div class="flex justify-center items-center space-x-4 sm:space-x-8 text-sky-200/70 my-4">
+          <div class="text-center">
+            <p class="text-xs sm:text-sm font-display tracking-widest">EARTH YEAR</p>
+            <p class="text-xl sm:text-2xl font-bold">{{ currentYear() }}</p>
+          </div>
+          <div class="text-3xl sm:text-4xl font-light pt-4" style="font-family: 'Marcellus', serif;">&rarr;</div>
+          <div class="text-center">
+            <p class="text-xs sm:text-sm font-display tracking-widest">DESTINATION</p>
+            <p class="text-xl sm:text-2xl font-bold">15th Century Europe</p>
+          </div>
+        </div>
+
+        <p class="max-w-2xl text-gray-200/80 text-base sm:text-lg">
+          Journey to a time of knights and castles. Witness a bustling medieval European city, brought to life by AI. Click the button below to forge a unique, cinematic scene from the past.
+        </p>
+
+        <button (click)="generateScene()" 
+                class="font-display bg-sky-500 text-slate-900 text-lg sm:text-xl font-bold px-8 py-4 rounded-full shadow-lg shadow-sky-500/20 hover:bg-sky-400 transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-sky-400 focus:ring-opacity-50 flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Journey to the 15th Century</span>
+        </button>
+      </div>
+    }
+
+    @if (isLoading()) {
+      <div class="flex flex-col items-center justify-center space-y-8 animate-fade-in">
+        <svg class="w-24 h-24 text-sky-400 animate-spin" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.75V5.25M12 18.75V21.25M5.25 12H2.75M21.25 12H18.75M12 8.75C10.2091 8.75 8.75 10.2091 8.75 12C8.75 13.7909 10.2091 15.25 12 15.25C13.7909 15.25 15.25 13.7909 15.25 12C15.25 10.2091 13.7909 8.75 12 8.75V8.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.8797 7.125L18.6577 5.34299M5.34234 18.657L7.12034 16.875M16.8797 16.875L18.6577 18.657M5.34234 5.34299L7.12034 7.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="text-xl text-gray-100 animate-pulse">{{ currentLoadingMessage() }}</p>
+        <p class="text-sm text-gray-200/60">(Video generation can take a few minutes)</p>
+      </div>
+    }
+
+    @if (videoUrl()) {
+      <div class="w-full flex flex-col items-center space-y-6 animate-fade-in">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-sky-200">A Chronicle from the Past</h2>
+        <div class="w-full aspect-video rounded-lg shadow-2xl shadow-black/50 overflow-hidden border-4 border-sky-600/50">
+          <video [src]="videoUrl()" class="w-full h-full object-cover" controls autoplay loop muted playsinline></video>
+        </div>
+        <button (click)="reset()" 
+                class="font-display bg-slate-700 text-sky-200 text-lg sm:text-xl px-8 py-3 rounded-full shadow-lg shadow-black/30 hover:bg-slate-600 transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-sky-400 focus:ring-opacity-50 flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z" />
+          </svg>
+          <span>Forge Another Chronicle</span>
+        </button>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="flex flex-col items-center space-y-6 bg-red-900/50 border border-red-700 p-8 rounded-lg animate-fade-in">
+        <h3 class="font-display text-2xl text-red-300">An Error Occurred</h3>
+        <p class="text-red-200">{{ errorMessage() }}</p>
+        <button (click)="generateScene()" 
+                class="font-display bg-sky-500 text-slate-900 text-lg px-8 py-3 rounded-full shadow-lg shadow-sky-500/20 hover:bg-sky-400 transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-sky-400 focus:ring-opacity-50">
+          Try Again
+        </button>
+      </div>
+    }
+
+  </div>
+</main>
